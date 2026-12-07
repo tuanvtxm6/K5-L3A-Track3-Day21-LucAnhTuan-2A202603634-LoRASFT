@@ -3,7 +3,7 @@
 Nhóm: Lục Anh Tuấn (cá nhân) · Máy: laptop Windows, NVIDIA RTX 4050 Laptop 6 GB (bf16); llama-server chạy CPU · Adapter: live do tôi train (`adapters/n21-lora`)
 Đường: LogiX · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3A-Track3-Day21-LucAnhTuan-2A202603634-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: chưa upload; adapter nằm ở `adapters/n21-lora`, GGUF ở `out/` trên máy local (không commit vì quá nặng, theo SUBMISSION.md) · Công cụ AI đã dùng: Claude Code (chạy script, đọc log, soạn nháp báo cáo; mọi số lấy từ `results/`)
+Link adapter / GGUF: https://huggingface.co/tuanvtxm6/K5-L3A-Day21-n21-lora-qwen3-0.6b (adapter ở thư mục gốc; `gguf/n21-Q8_0.gguf`, `gguf/n21-Q4_K_M.gguf`; bản f16 1.2 GB không upload) · Công cụ AI đã dùng: Claude Code (chạy script, đọc log, soạn nháp báo cáo; mọi số lấy từ `results/`)
 
 ## 1 · Mask audit
 Ở row mẫu A-0002 chỉ 37/1194 token (≈ 3.1%) mang loss: đúng khối `<tool_call>…</tool_call><|im_end|>` của quyết định cuối. System prompt, câu của user, các tool call cũ và mọi `<tool_response>` đều bị loại. Tool result là lời của thế giới (SQLite), nếu tính loss thì model học tự bịa observation. Prompt lúc inference là prefix của text training (`prompt_alignment_ok: true`).
